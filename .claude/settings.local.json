@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(ls:*)",
+      "Bash(brew install:*)",
+      "Bash(/opt/homebrew/bin/brew install:*)",
+      "Read(//usr/local/bin/**)",
+      "Read(//opt/homebrew/**)",
+      "Bash(python3:*)",
+      "Bash(mkdir -p /tmp/portfolio_preview)",
+      "Bash(qlmanage -t -s 1400 -o /tmp/portfolio_preview/ \"/Users/suhong/Downloads/포트폴리오.pdf\")",
+      "Read(//tmp/**)",
+      "Bash(pip3 install:*)",
+      "Bash(osascript:*)"
+    ]
+  }
+}

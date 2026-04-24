@@ -1,0 +1,234 @@
+.sectionLabel {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+
+/* 아이템 */
+.item {
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.item:first-child {
+  border-top: 1px solid var(--border);
+}
+.item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 헤더 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  cursor: pointer;
+  gap: 20px;
+  transition: transform 0.2s;
+}
+
+.header:hover {
+  transform: translateY(-2px);
+}
+
+.headerOpen {
+  transform: translateY(-2px);
+}
+
+.headerLeft {
+  flex: 1;
+}
+
+.tag {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  word-break: keep-all;
+  transition: color 0.2s;
+}
+
+.header:hover .title {
+  color: var(--white);
+}
+
+.headerOpen .title {
+  color: var(--white);
+}
+
+.toggle {
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.2s;
+}
+
+.toggleOpen {
+  transform: rotate(180deg);
+  color: var(--red);
+}
+
+/* 아코디언 본문 */
+.body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+
+.bodyOpen {
+  max-height: 4000px;
+}
+
+.bodyInner {
+  padding-bottom: 4px;
+}
+
+/* 태스크 그리드 */
+.taskGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.taskBox {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.taskBox:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.taskNum {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+}
+
+.taskName {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.taskDesc {
+  font-size: 0.78rem;
+  color: var(--gray);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 인사이트 + 이미지 */
+.insightRow {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  padding-bottom: 36px;
+  align-items: start;
+}
+
+.insightRow:only-child {
+  padding-top: 0;
+}
+
+.insightBlock {}
+
+.insightTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.insightItem {
+  font-size: 0.92rem;
+  color: var(--white);
+  line-height: 1.8;
+  padding: 4px 0;
+}
+
+.imageGrid {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 36px;
+}
+
+.cols1 { grid-template-columns: 1fr; }
+.cols2 { grid-template-columns: repeat(2, 1fr); }
+.cols3, .cols4, .cols5, .cols6 { grid-template-columns: repeat(3, 1fr); }
+
+.imageWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.projectImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .imageGrid2,
+  .imageGrid3,
+  .imageGrid4,
+  .imageGrid5,
+  .imageGrid6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .insightRow {
+    grid-template-columns: 1fr;
+  }
+
+  .taskGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cols2, .cols3, .cols4, .cols5, .cols6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionLabel {
+    top: 24px;
+    right: 24px;
+  }
+  .header {
+    padding: 24px 0;
+  }
+}

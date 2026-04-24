@@ -1,0 +1,137 @@
+.sectionLabel {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--red);
+  margin: 12px auto 0;
+}
+
+.desc {
+  font-size: 0.95rem;
+  color: var(--gray);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-bottom: 44px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 14px 32px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  min-width: 360px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.link:hover {
+  border-color: var(--red);
+  background: rgba(232, 64, 64, 0.05);
+}
+
+.linkIcon {
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.copyHint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.link:hover .copyHint {
+  opacity: 1;
+}
+
+/* Thank You 섹션 */
+.thankYou {
+  background: var(--bg);
+  padding: 60px 40px 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.adEnd {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.thankText {
+  font-size: clamp(6rem, 18vw, 18rem);
+  font-weight: 900;
+  color: var(--red);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: -0.1em;
+}
+
+@media (max-width: 768px) {
+  .sectionLabel {
+    top: 24px;
+    right: 24px;
+  }
+
+  .link {
+    min-width: unset;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .thankYou {
+    padding: 40px 20px 0;
+  }
+}

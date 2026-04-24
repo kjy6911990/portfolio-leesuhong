@@ -1,0 +1,91 @@
+.sectionLabel {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 20px;
+}
+
+.item {
+  padding: 60px 0;
+  border-bottom: 1px solid var(--border);
+  max-width: 680px;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item.right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.item.right .tasks {
+  align-items: flex-end;
+}
+
+.company {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+
+.period {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tasks li {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .sectionLabel {
+    top: 24px;
+    right: 24px;
+  }
+
+  .item {
+    max-width: 100%;
+    padding: 40px 0;
+  }
+
+  .item.right {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .item.right .tasks {
+    align-items: flex-start;
+  }
+
+  .company {
+    font-size: clamp(2.2rem, 10vw, 3.5rem);
+  }
+}
